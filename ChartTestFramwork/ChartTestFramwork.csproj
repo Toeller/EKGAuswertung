@@ -118,6 +118,7 @@
     <Compile Include="ModelECGDevice.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="XMLModel.cs" />
     <EmbeddedResource Include="ViewEKG.resx">
       <DependentUpon>ViewEKG.cs</DependentUpon>
     </EmbeddedResource>
