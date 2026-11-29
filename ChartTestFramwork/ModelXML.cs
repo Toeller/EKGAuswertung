@@ -15,6 +15,7 @@ namespace ChartTestFramwork
         private IControllerECG controllerECG;
         private IViewECG viewECG;
         private XDocument doc;
+        private string filePath = "ecgdata.xml";
 
         IViewECG IModelLocalData.ViewEKG { set => viewECG=value; }
         IModelECGDevice IModelLocalData.ModelECGDevice { set => modelECGDevice=value; }
@@ -23,7 +24,7 @@ namespace ChartTestFramwork
 
         public ModelXML() 
         {
-            doc = new XDocument();
+            doc = new XDocument(new XElement("ECGData"));
         }
 
         List<double> IModelLocalData.get24hData()
@@ -34,10 +35,10 @@ namespace ChartTestFramwork
         void IModelLocalData.saveLiveData(ECGValue aktuellerWert)
         {
             doc.Root.Add(new XElement("Value",
-            new XAttribute("time", DateTime.Now.ToString("o")),
+            new XAttribute("time", DateTime.Now),
             aktuellerWert.ToString()));
 
-            doc.Save(FilePath);
+            doc.Save(filePath);
         }
 
         void IModelLocalData.set24hData(ECGValue aktuellerWert)
