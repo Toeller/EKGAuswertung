@@ -103,16 +103,18 @@ namespace ChartTestFramwork
         void IModelECGDevice.startLiveData()
         {
             live = true;
-            
+
             try
             {
-                serialPort1.Open();     
+                if (!serialPort1.IsOpen)
+                {
+                    serialPort1.Open();
+                }
             }
-            
-            catch (Exception ex)
-            { 
+                catch (Exception ex)
+                {
                     MessageBox.Show(ex.Message);
-            }
+                }
         }
 
         void IModelECGDevice.stopLiveData()
