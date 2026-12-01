@@ -25,7 +25,7 @@ namespace ChartTestFramwork
 
         void IModelLocalData.saveLiveData(ECGValue aktuellerWert)
         {
-            //neuen messwert mit zeitstemepl als attribut anhängen
+            //neuen messwert mit zeitstempel als attribut anhängen
             doc.Element("EKG").Add(new XElement("Messwert", new XAttribute("Zeitstempel", aktuellerWert.TimeStamp), aktuellerWert.Value));
             doc.Save(dateiname); //speichern
         }
