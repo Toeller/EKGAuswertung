@@ -16,7 +16,7 @@ namespace ECGTestNovember2026
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            modelLocaldata = new ModelLocaldata();
+            modelLocaldata = new XMLModel();
             modelEKGDevice = new ModelECGDevice();
             viewEKG = new ViewECG();
             controllerEKG = new ControllerECG();

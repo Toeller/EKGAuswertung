@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 
-namespace ChartTestFramwork
+namespace ECGTestNovember2026
 {
     internal class XMLModel : IModelLocalData
     {
