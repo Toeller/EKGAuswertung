@@ -1,49 +1,41 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
-namespace ChartTestFramwork
+namespace ECGTestNovember2026
 {
     internal static class Program
     {
-        /// <summary>
-        /// Der Haupteinstiegspunkt für die Anwendung.
-        /// </summary>
-        /// 
-
         private static IModelLocalData modelLocaldata;
         private static IModelECGDevice modelEKGDevice;
         private static IViewECG viewEKG;
         private static IControllerECG controllerEKG;
+
         [STAThread]
         static void Main()
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            modelLocaldata=new ModelCSVWerte();
-            modelEKGDevice=new ModelECGDevice();
-            viewEKG=new ViewECG();
-            controllerEKG=new ControllerECG();
+            modelLocaldata = new XMLModel();
+            modelEKGDevice = new ModelECGDevice();
+            viewEKG = new ViewECG();
+            controllerEKG = new ControllerECG();
 
-            modelLocaldata.ControllerECG=controllerEKG;
-            modelLocaldata.ViewEKG=viewEKG;
-            modelLocaldata.ModelECGDevice=modelEKGDevice;
+            modelLocaldata.ControllerECG = controllerEKG;
+            modelLocaldata.ViewEKG = viewEKG;
+            modelLocaldata.ModelECGDevice = modelEKGDevice;
 
-            modelEKGDevice.ControllerECG=controllerEKG;
+            modelEKGDevice.ControllerECG = controllerEKG;
             modelEKGDevice.ViewECG = viewEKG;
-            modelEKGDevice.ModelLocaldata=modelLocaldata;
+            modelEKGDevice.ModelLocaldata = modelLocaldata;
 
-            viewEKG.ControllerECG=controllerEKG;
-            viewEKG.ModelECGDevice=modelEKGDevice;
-            viewEKG.ModelLocalData=modelLocaldata;
+            viewEKG.ControllerECG = controllerEKG;
+            viewEKG.ModelECGDevice = modelEKGDevice;
+            viewEKG.ModelLocalData = modelLocaldata;
 
-            controllerEKG.ModelLocaldata=modelLocaldata ;
-            controllerEKG.ModelEKGDevice=modelEKGDevice ;
-            controllerEKG.ViewEKG=viewEKG ;
-
+            controllerEKG.ModelLocaldata = modelLocaldata;
+            controllerEKG.ModelEKGDevice = modelEKGDevice;
+            controllerEKG.ViewEKG = viewEKG;
 
             Application.Run((ViewECG)viewEKG);
         }
