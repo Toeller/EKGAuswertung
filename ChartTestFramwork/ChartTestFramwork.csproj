@@ -99,6 +99,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ModelLiveData.cs" />
     <Compile Include="ControllerECG.cs" />
     <Compile Include="ECGDataRecievedEventArgs.cs" />
     <Compile Include="ECGValue.cs" />
