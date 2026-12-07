@@ -23,8 +23,8 @@ namespace ChartTestFramwork
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
 
-            modelLocaldata=new ModelCSVWerte();
-            modelEKGDevice=new ModelECGDevice();
+            modelLocaldata = new ModelXML();
+            modelEKGDevice =new ModelECGDevice();
             viewEKG=new ViewECG();
             controllerEKG=new ControllerECG();
 
